@@ -54,3 +54,39 @@ test('limits and thresholds', () => {
   inputs[0].text = 'x'.repeat(301);
   assert.throws(() => train(inputs), /300 characters/);
 });
+
+const {readTrainingTSV,leaveOneOut} = require('./dataset.js');
+const shop = readTrainingTSV(require('node:fs').readFileSync('shop.tsv','utf8'));
+
+test('load TSV with CRLF, Unicode and repeated labels', () => {
+  assert.deepEqual(readTrainingTSV('\uFEFF物流\t单号\r\n退换\t退款\r\n物流\t发货'),[
+    {name:'物流',text:'单号\n发货'}, {name:'退换',text:'退款'}
+  ]);
+  assert.throws(()=>readTrainingTSV('one\ttwo\nbad'), /line 2/);
+  assert.deepEqual(shop,prepare(samples.en));
+});
+test('leave-one-out never trains on a duplicate of the held-out line', () => {
+  const groups = [{name:'A',text:'moon\nMOON\nsun'}, {name:'B',text:'dog\ncat'}];
+  const r = leaveOneOut(groups,train,makeClassifier);
+  assert.equal(r.total,4);
+  assert.equal(r.review,4);
+  assert.equal(r.correct+r.incorrect+r.review,r.total);
+  groups[0].text='one';
+  assert.throws(()=>leaveOneOut(groups,train,makeClassifier), /at least two/);
+});
+test('score floor controls export and validation', async () => {
+  const data = train(shop,1,0.1);
+  const {default:predict} = await import('data:text/javascript;base64,'+Buffer.from(exportModule(data)).toString('base64'));
+  assert.equal(predict('refund').label,null);
+  assert.equal(leaveOneOut(shop,train,makeClassifier,1,0.1).review,12);
+});
+test('batch prediction skips blank lines while keeping source positions', () => {
+  const r = require('node:child_process').spawnSync(process.execPath,['cli.js','predict','shop.tsv'],
+    {input:'refund\n\nzzzzzz\n',encoding:'utf8'});
+  assert.equal(r.status,0);
+  const [one,three] = r.stdout.trim().split('\n').map(JSON.parse);
+  assert.equal(one.label,'Returns');
+  assert.equal(three.line,3);
+  assert.equal(three.label,null);
+  assert.ok(!r.stdout.includes('refund'));
+});

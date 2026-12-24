@@ -62,3 +62,11 @@ details {max-width:52ch}
   .heading {margin-bottom:8px}
 }
 @media(max-width:410px){nav a:first-child {display:none}}
+
+.extra,.download {display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.extra button,#saveResults {font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.extra label,.fine,#report,#tune {font-size:13px}
+#report,#tune .extra {margin-top:12px}
+#report {overflow-wrap:anywhere}
+#tune input {width:82px;border:1px solid var(--line);background:white;padding:5px}
+#saveResults {margin-left:auto}
