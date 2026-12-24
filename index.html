@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>teachbyline · Train a tiny text classifier</title>
+<meta name="description" content="Train a classifier from labeled examples in your browser. Save a JavaScript module that runs offline, without dependencies.">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header>
+  <span class="brand"><svg viewBox="0 0 44 42" width="42" height="40" aria-hidden="true"><g stroke="#22201e" stroke-width="2"><path fill="#f4c347" d="M5 7h31v22H5z" transform="rotate(-14 20 18)"/><path fill="#fe734c" d="M6 12h32v22H6z" transform="rotate(6 22 23)"/><path fill="#fefffd" d="M4 16h33v21H4z"/><path d="M10 23h20M10 29h12"/></g></svg>teachbyline</span>
+  <nav><a href="https://github.com/wll4188/teachbyline/releases/latest/download/teachbyline.html">Offline trainer</a><a href="https://github.com/wll4188/teachbyline">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>Train a tiny text classifier</h1>
+      <p>One example per line. Change a word and watch the predictions update.</p>
+    </div>
+    <div class="examples"><span>Record shop</span><button id="en">EN</button><button id="zh">中文</button><button id="reset">Clear</button></div>
+  </div>
+  <div class="columns">
+    <section class="train">
+      <div class="heading"><h2>Training examples</h2><button id="add">+ Add label</button></div>
+      <div id="labels"></div>
+    </section>
+    <section>
+      <div class="heading"><h2>Try new lines</h2><span id="count" role="status"></span></div>
+      <textarea id="queries" spellcheck="false" rows="4" aria-label="Test lines" placeholder="Paste a few lines you haven't trained on"></textarea>
+      <p id="error" role="alert" hidden></p>
+      <div id="rows"></div>
+      <div id="detail" hidden>
+        <h3>Similarity by label</h3>
+        <div id="scores"></div>
+        <p id="clues"></p>
+      </div>
+      <div class="export">
+        <div class="download">
+          <button id="download" disabled>Save classifier.mjs ↓</button>
+          <span id="size"></span>
+        </div>
+        <p>Runs in Node or a browser. The file contains label names and terms from your examples. Keep it private if they’re sensitive.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <span>Training and prediction happen in this tab.</span>
+  <details><summary>How does Review work?</summary>
+    <p>The classifier compares words and character fragments with each label’s average vector. It returns null if the top similarity is below 0.16 or the top two are less than 0.07 apart. Scores measure overlap, not probability.</p>
+  </details>
+</footer>
+<script src="model.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
