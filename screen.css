@@ -61,7 +61,12 @@ details {max-width:52ch}
   nav {font-size:13px;gap:10px}
   .heading {margin-bottom:8px}
 }
-@media(max-width:410px){nav a:first-child {display:none}}
+/* Small screens still need access to the offline build. */
+@media(max-width:480px){
+  header {height:auto;flex-wrap:wrap;gap:10px;padding:14px 0}
+  nav {display:flex;flex-wrap:wrap;gap:15px;align-items:center}
+  nav a {white-space:nowrap}
+}
 
 .extra,.download {display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .extra button,#saveResults {font-size:14px;text-decoration:underline;text-underline-offset:3px}
@@ -70,3 +75,7 @@ details {max-width:52ch}
 #report {overflow-wrap:anywhere}
 #tune input {width:82px;border:1px solid var(--line);background:white;padding:5px}
 #saveResults {margin-left:auto}
+
+#jazzHint {margin:0 0 14px}
+#events {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){.intro{flex-wrap:wrap}}

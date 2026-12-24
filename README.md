@@ -1,6 +1,6 @@
 # teachbyline
 
-[Try the record shop example](https://wll4188.github.io/teachbyline/) · [Download the trainer](https://github.com/wll4188/teachbyline/releases/latest/download/teachbyline.html)
+[Record shop](https://wll4188.github.io/teachbyline/) · [Add the Events label](https://wll4188.github.io/teachbyline/#events) · [中文示例](https://wll4188.github.io/teachbyline/#zh) · [Download the trainer](https://github.com/wll4188/teachbyline/releases/latest/download/teachbyline.html)
 
 Give it a few examples of each label. Save the result as a JavaScript module you can use without the trainer.
 

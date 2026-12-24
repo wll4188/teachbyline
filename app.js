@@ -115,7 +115,10 @@ function render() {
   }
 }
 
+let edited = false;
 function mark(lang) {
+  edited = !lang;
+  $('jazzHint').hidden = lang !== 'en';
   for (const id of ['en','zh']) $(id).setAttribute('aria-pressed', id === lang);
 }
 function changed() {
@@ -127,11 +130,13 @@ function changed() {
   timer = setTimeout(render, 100);
 }
 function load(lang) {
+  if (edited && !window.confirm('Replace your current examples and test lines?')) return;
   const sample = samples[lang];
   $('floor').value = '0.16';
   $('margin').value = '0.07';
   $('tune').open = false;
   mark(lang);
+  edited = false;
   $('labels').replaceChildren();
   for (const [name,text] of sample?.labels ?? [['',''],['','']]) addGroup(name, text);
   $('queries').value = sample?.tests ?? '';
@@ -198,4 +203,14 @@ $('download').onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 };
-load('en');
+function eventsDemo() {
+  if (edited || $('jazzHint').hidden) return;
+  addGroup('Events','Live jazz this weekend\nWho plays on Sundays?');
+  $('jazzHint').hidden = true;
+  selected = 3;
+  render();
+}
+$('events').onclick = eventsDemo;
+// Only the named built-in samples are addressable from a public URL.
+load(location.hash === '#zh' ? 'zh' : 'en');
+if (location.hash === '#events') eventsDemo();

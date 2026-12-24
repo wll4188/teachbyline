@@ -7,6 +7,17 @@
 <title>teachbyline · Train a tiny text classifier</title>
 <meta name="description" content="Train a classifier from labeled examples in your browser. Save a JavaScript module that runs offline, without dependencies.">
 <link rel="stylesheet" href="screen.css">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://wll4188.github.io/teachbyline/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wll4188.github.io/teachbyline/">
+<meta property="og:title" content="teachbyline · A text classifier you can keep">
+<meta property="og:description" content="A record shop inbox, twelve examples, and one question about Sunday jazz. Train a tiny classifier and export the JavaScript.">
+<meta property="og:image" content="https://wll4188.github.io/teachbyline/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who handles the jazz question? Live jazz this weekend  /  Who plays on Sundays?">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header>
@@ -19,12 +30,13 @@
       <h1>Train a tiny text classifier</h1>
       <p>One example per line. Change a word and watch the predictions update.</p>
     </div>
-    <div class="examples"><span>Record shop</span><button id="en">EN</button><button id="zh">中文</button><button id="reset">Clear</button></div>
+    <div class="examples"><span>Load sample</span><button id="en">EN</button><button id="zh">中文</button><button id="reset">Clear</button></div>
   </div>
   <div class="columns">
     <section class="train">
       <div class="heading"><h2>Training examples</h2><button id="add">+ Add label</button></div>
       <div id="labels"></div>
+      <p class="fine" id="jazzHint">Where should the jazz question go? <button id="events">Try an Events label</button></p>
       <div class="extra">
         <button id="importTSV">Load TSV</button>
         <input type="file" accept=".tsv,.txt" hidden id="file">
