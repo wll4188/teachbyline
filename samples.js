@@ -3,6 +3,7 @@
 // Invented examples for a record shop. Test lines never enter training.
 const samples = {
   en: {
+    eventLabel: ['Events','Live jazz this weekend\nWho plays on Sundays?'],
     labels: [
       ['Shipping', 'Where is my parcel?\nMy order hasn’t arrived\nCan you send a tracking number?\nHow long does shipping take?'],
       ['Returns', 'Can I return a damaged record?\nI need a refund\nHow do I exchange a scratched album?\nMy refund is late'],
@@ -11,6 +12,7 @@ const samples = {
     tests: 'My parcel has no tracking number\nPlease refund this order\nAny vinyl copies left?\nDo you play jazz on Sundays?'
   },
   zh: {
+    eventLabel: ['店内活动','周日有爵士乐演出吗\n店里下次办活动是什么时候'],
     labels: [
       ['物流', '我的快递到哪里了\n包裹还没收到\n麻烦发一下物流单号\n什么时候发货'],
       ['退换', '唱片有划痕想换货\n怎么申请退款\n退款还没到账\n能退货吗'],

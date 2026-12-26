@@ -90,3 +90,16 @@ test('batch prediction skips blank lines while keeping source positions', () => 
   assert.equal(three.label,null);
   assert.ok(!r.stdout.includes('refund'));
 });
+
+for (const [language,sample] of Object.entries(samples)) {
+  test(language+' extra examples route only the jazz question', () => {
+    const groups=prepare(sample);
+    const [name,text]=sample.eventLabel;
+    const questions=sample.tests.split('\n');
+    const before=questions.map(makeClassifier(train(groups))).map(r=>r.label);
+    const after=questions.map(makeClassifier(train([...groups,{name,text}]))).map(r=>r.label);
+    assert.equal(before.at(-1),null);
+    assert.equal(after.at(-1),name);
+    assert.deepEqual(after.slice(0,-1),before.slice(0,-1));
+  });
+}

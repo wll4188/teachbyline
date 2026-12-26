@@ -115,10 +115,22 @@ function render() {
   }
 }
 
-let edited = false;
+let edited = false, language = 'en', withEvents = false;
+
+// Only show the experiment while all the input still belongs to the demo.
+// Once someone types, no example button can silently remove their work.
+function hint() {
+  const zh = language === 'zh';
+  $('experiment').textContent = zh ?
+    (withEvents ? '加了两句样例，最后一条现在归到「店内活动」。' : '最后一条问爵士乐的留言该分给谁？') :
+    (withEvents ? 'Two new examples route the last message to Events.' : 'Where should the jazz question go?');
+  $('events').textContent = zh ?
+    (withEvents ? '撤回这两句' : '加两句活动样例') :
+    (withEvents ? 'Remove those two examples' : 'Try an Events label');
+}
 function mark(lang) {
   edited = !lang;
-  $('jazzHint').hidden = lang !== 'en';
+  $('jazzHint').hidden = !lang;
   for (const id of ['en','zh']) $(id).setAttribute('aria-pressed', id === lang);
 }
 function changed() {
@@ -132,6 +144,9 @@ function changed() {
 function load(lang) {
   if (edited && !window.confirm('Replace your current examples and test lines?')) return;
   const sample = samples[lang];
+  language = lang || 'en';
+  withEvents = false;
+  hint();
   $('floor').value = '0.16';
   $('margin').value = '0.07';
   $('tune').open = false;
@@ -205,12 +220,14 @@ $('download').onclick = () => {
 };
 function eventsDemo() {
   if (edited || $('jazzHint').hidden) return;
-  addGroup('Events','Live jazz this weekend\nWho plays on Sundays?');
-  $('jazzHint').hidden = true;
+  if (withEvents) groups().at(-1).remove();
+  else addGroup(...samples[language].eventLabel);
+  withEvents = !withEvents;
+  hint();
   selected = 3;
   render();
 }
 $('events').onclick = eventsDemo;
 // Only the named built-in samples are addressable from a public URL.
-load(location.hash === '#zh' ? 'zh' : 'en');
-if (location.hash === '#events') eventsDemo();
+load(['#zh','#zh-events'].includes(location.hash) ? 'zh' : 'en');
+if (['#events','#zh-events'].includes(location.hash)) eventsDemo();

@@ -36,7 +36,6 @@
     <section class="train">
       <div class="heading"><h2>Training examples</h2><button id="add">+ Add label</button></div>
       <div id="labels"></div>
-      <p class="fine" id="jazzHint">Where should the jazz question go? <button id="events">Try an Events label</button></p>
       <div class="extra">
         <button id="importTSV">Load TSV</button>
         <input type="file" accept=".tsv,.txt" hidden id="file">
@@ -49,6 +48,7 @@
       <div class="heading"><h2>Try new lines</h2><span id="count" role="status"></span></div>
       <textarea id="queries" spellcheck="false" rows="4" aria-label="Test lines" placeholder="Paste a few lines you haven't trained on"></textarea>
       <p id="error" role="alert" hidden></p>
+      <p class="fine" id="jazzHint"><span id="experiment"></span> <button id="events"></button></p>
       <div id="rows"></div>
       <div id="detail" hidden>
         <h3>Similarity by label</h3>
